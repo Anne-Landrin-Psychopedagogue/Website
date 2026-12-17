@@ -1,0 +1,105 @@
+# Instagram : les 3 dernières publications de @annelandrin.psychopedagogue sur l'accueil.
+# Toutes les heures, GitHub demande les publications à Instagram et enregistre dans le site
+# instagram.json et les images insta-auto-<id>.jpg (uniquement s'il y a du nouveau).
+# Chaque lundi, la clé d'accès Instagram est prolongée de 60 jours.
+# Mode d'emploi complet : INSTAGRAM-AUTOMATIQUE.md à la racine du site.
+
+name: Instagram
+
+on:
+  schedule:
+    - cron: '23 * * * *'   # ✏️ MODIFIABLE : toutes les heures, à la 23e minute (heure UTC)
+    - cron: '41 3 * * 1'   # chaque lundi à 3 h 41 UTC : prolongation de la clé
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Que faire ?
+        type: choice
+        default: publications
+        options:
+          - publications
+          - renouveler-la-cle
+
+permissions:
+  contents: write   # enregistrer instagram.json et les images
+  pages: write      # demander la reconstruction du site
+  actions: write    # garder cette tâche active malgré l'absence d'autres modifications
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  publications:
+    if: github.event.schedule == '23 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.action == 'publications')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installer l'outil de redimensionnement des images
+        run: pip install --quiet --disable-pip-version-check 'pillow>=10'
+
+      - name: Récupérer les dernières publications
+        env:
+          IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+        run: python .github/scripts/instagram_feed.py
+
+      - name: Enregistrer les changements dans le site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f instagram.json ] || { echo "Pas encore de publications enregistrées."; exit 0; }
+          git add -A -- instagram.json 'insta-auto-*.jpg'
+          if git diff --cached --quiet; then
+            echo "Rien de nouveau à enregistrer."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --quiet -m 'Instagram : mise à jour des dernières publications'
+          for attempt in 1 2 3; do
+            git pull --rebase --quiet origin "$GITHUB_REF_NAME" && git push --quiet origin "HEAD:$GITHUB_REF_NAME" && break
+            sleep 10
+          done
+          # Par sécurité, demande à GitHub Pages de reconstruire le site (sans effet si déjà fait).
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null 2>&1 || true
+
+  cle:
+    if: github.event.schedule == '41 3 * * 1' || (github.event_name == 'workflow_dispatch' && inputs.action == 'renouveler-la-cle')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Prolonger la clé Instagram de 60 jours
+        env:
+          IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+          NEW_TOKEN_FILE: ${{ runner.temp }}/nouvelle-cle
+        run: |
+          python .github/scripts/instagram_feed.py refresh
+          if [ -s "$NEW_TOKEN_FILE" ]; then
+            if [ -z "$GH_SECRETS_TOKEN" ]; then
+              rm -f "$NEW_TOKEN_FILE"
+              echo "::error::Instagram a fourni une nouvelle clé, mais le secret GH_SECRETS_TOKEN n'existe pas pour l'enregistrer. Voir INSTAGRAM-AUTOMATIQUE.md, étape 5."
+              exit 1
+            fi
+            GH_TOKEN="$GH_SECRETS_TOKEN" gh secret set INSTAGRAM_TOKEN --repo "$GITHUB_REPOSITORY" < "$NEW_TOKEN_FILE"
+            rm -f "$NEW_TOKEN_FILE"
+            echo "Nouvelle clé enregistrée dans les secrets du dépôt."
+          fi
+
+      - name: Garder cette tâche active
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/instagram.yml/enable" > /dev/null 2>&1 || true
