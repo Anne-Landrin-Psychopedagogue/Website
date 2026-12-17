@@ -78,7 +78,9 @@
   });
   window.addEventListener('pagehide', () => setMenu(false, {immediate:true,restoreFocus:false}));
 
-  /* Transition de l'accueil : disques du logo, joués une fois à l'arrivée dans la zone. */
+  /* Transition de l'accueil : disques du logo, joués une fois à l'arrivée dans la zone.
+     Si la zone est déjà à l'écran à l'ouverture de la page, ils se jouent tout de suite (et non au premier défilement).
+     Avant cela, style.css les garde en position de départ, pour qu'ils n'apparaissent jamais grands puis rétrécis. */
   const transition = root.querySelector('.al-transition');
   let animations = [];
   if (transition) {
@@ -87,6 +89,7 @@
       animations.forEach(animation => animation.cancel());
       animations = [];
       played = true;
+      transition.classList.add('is-played');
       if (!reducedMotion.matches) {
         root.querySelectorAll('.al-disc').forEach((disc,index) => animations.push(disc.animate([{transform:'translateY(75px) scale(.18)'},{transform:'translateY(0) scale(1)'}],{duration:1200,delay:[45,0,110,70,20,130,65,100][index],easing:'cubic-bezier(.22,.75,.22,1)',fill:'backwards'})));
         root.querySelectorAll('.al-outline').forEach((ring,index) => animations.push(ring.animate([{transform:'translateY(30px) scale(.55)',opacity:0},{transform:'translateY(0) scale(1)',opacity:.64}],{duration:1200,delay:150+index*70,easing:'cubic-bezier(.22,.75,.22,1)',fill:'backwards'})));
@@ -101,11 +104,13 @@
         if (entry.isIntersecting && wasOutside && !played) play(false);
       }),{threshold:.35}).observe(transition);
     }
-    window.addEventListener('scroll', () => {
+    const playIfVisible = () => {
       if (played || !drawer.hidden) return;
       const rect = transition.getBoundingClientRect();
       if (rect.top < innerHeight*.92 && rect.bottom > 0) play(false);
-    },{passive:true});
+    };
+    window.addEventListener('scroll', playIfVisible, {passive:true});
+    playIfVisible();
   }
   /* Réduction des mouvements : terminer immédiatement l'état demandé et libérer les interactions si nécessaire. */
   reducedMotion.addEventListener('change', () => {
