@@ -1,7 +1,7 @@
 # Instagram : les 3 dernières publications de @annelandrin.psychopedagogue sur l'accueil.
 # Toutes les heures, GitHub demande les publications à Instagram et enregistre dans le site
 # instagram.json et les images insta-auto-<id>.jpg (uniquement s'il y a du nouveau).
-# Chaque lundi, la clé d'accès Instagram est prolongée de 60 jours.
+# Chaque lundi, la clé d'accès est vérifiée (et prolongée de 60 jours s'il s'agit d'une ancienne clé « IG »).
 # Mode d'emploi complet : INSTAGRAM-AUTOMATIQUE.md à la racine du site.
 
 name: Instagram
@@ -9,7 +9,7 @@ name: Instagram
 on:
   schedule:
     - cron: '23 * * * *'   # ✏️ MODIFIABLE : toutes les heures, à la 23e minute (heure UTC)
-    - cron: '41 3 * * 1'   # chaque lundi à 3 h 41 UTC : prolongation de la clé
+    - cron: '41 3 * * 1'   # chaque lundi à 3 h 41 UTC : vérification de la clé
   workflow_dispatch:
     inputs:
       action:
@@ -35,9 +35,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -74,13 +74,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
-      - name: Prolonger la clé Instagram de 60 jours
+      - name: Vérifier la clé (et la prolonger si possible)
         env:
           IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
