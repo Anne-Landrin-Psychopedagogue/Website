@@ -1,0 +1,36 @@
+ANNE LANDRIN — MAQUETTES DE DESIGN
+
+Ouvrir index.html dans un navigateur, puis utiliser les deux barres du bandeau pour parcourir les pages. Tous les fichiers HTML, CSS, JavaScript et les images doivent rester ensemble, dans ce même dossier, sans sous-dossier.
+
+Pages du menu : Accueil, La psychopédagogie, Accompagnements & tarifs, Contact.
+
+Évolutions : bandeau fixe et translucide à 32 %, menu vertical à droite, aucune flèche, texte court sur l’accueil, lavis et contours inspirés des publications fournies, rappel des anneaux du logo.
+
+Le menu s’ouvre et se ferme progressivement ; ses titres se soulignent de gauche à droite au survol et au clavier. Une lentille transparente de 78 px suit doucement la souris, avec un grossissement de 4 %. Elle s’efface sur les contrôles, dans le menu et pendant le défilement. Elle est désactivée sur les interfaces tactiles et lorsque la réduction des mouvements est activée. La taille et le zoom se règlent dans les variables --al-lens-size et --al-lens-zoom de style.css.
+
+Les textes restent provisoires. Les tarifs et durées proviennent du document de travail fourni. Le téléphone provient de la capture Instagram fournie. L’e-mail professionnel et l’adresse du cabinet sont renseignés. Les prix globaux des parcours et les communes desservies à domicile restent à compléter ou confirmer. Les moyens de paiement sont uniquement les espèces et les chèques ; le préavis d’annulation de 48 h est conservé.
+
+Le formulaire est relié à Form.taxi : les demandes sont réellement transmises au service lorsque vous cliquez sur « Envoyer mon message ». Le destinataire se règle exclusivement dans le compte Form.taxi ; il est indépendant de l’adresse e-mail publique affichée sur le site. Les pages légales restent à compléter avant publication. Le portrait d’accueil est img-accueil.webp, optimisé à partir du PNG fourni pour le site. Crédit : Photographe : Malo LANDRIN. Texte alternatif : Image d'accueil : portrait d'Anne LANDRIN.
+
+Les originaux sur OneDrive et les captures sources n’ont pas été modifiés.
+
+Avant une mise en ligne : valider les textes, qualifications, tarifs et mentions légales ; confirmer la bonne réception du formulaire. Le référencement est préparé pour l’adresse GitHub Pages indiquée dans REFERENCEMENT.md : les quatre pages principales autorisent désormais l’indexation, la page légale provisoire (mentions légales et politique de confidentialité, regroupées dans mentions-legales.html) reste en noindex,follow. Rien n’a été envoyé sur GitHub automatiquement.
+
+FORMULAIRE DE CONTACT — CONNECTÉ LE 21 OCTOBRE 2026
+La connexion d’envoi est définie dans l’attribut action du formulaire, dans contact.html. Elle n’est pas un mot de passe. Nom, e-mail, téléphone facultatif, message et accord sont envoyés ; le champ email permet de répondre à l’expéditeur depuis la notification.
+Sur un site HTTP(S), JavaScript affiche la confirmation sur place uniquement après une réponse positive de Form.taxi. Pendant l’envoi, les doubles clics sont bloqués. En cas d’échec, les saisies sont conservées. Aucune relance automatique n’est effectuée : une rupture de connexion peut survenir après réception du message par le service.
+En ouvrant directement contact.html depuis le dossier (file://), ou sans JavaScript, le formulaire utilise l’envoi HTML classique et la page de confirmation de Form.taxi en français. Une connexion Internet est nécessaire.
+Dans Form.taxi, vérifier que les notifications sont activées et l’adresse destinataire validée. Pour une confirmation sur le site, laisser le CAPTCHA du prestataire désactivé : son parcours impose une page externe. Le filtre antispam et le champ piège _gotcha sont prévus ; vérifier le réglage correspondant dans le compte. Si une restriction de domaines est active, autoriser le domaine définitif et les adresses de prévisualisation utilisées.
+Le formulaire est réservé à la prise de contact : pas de données de santé ni de pièces jointes. Les durées de conservation et les informations légales doivent être définies avant publication.
+Les vérifications locales ne valent pas confirmation de réception dans la boîte mail : effectuer un envoi de contrôle depuis le formulaire, puis vérifier la messagerie et l’archive Form.taxi.
+
+INSTAGRAM
+La section de l’accueil est reliée à @annelandrin.psychopedagogue. MISE À JOUR AUTOMATIQUE (préparée le 17 décembre 2026, à activer) : toutes les heures, une tâche GitHub (.github/workflows/instagram.yml) récupère les 3 dernières publications, copie leurs images dans le site (insta-auto-….jpg) et met à jour instagram.json ; la page affiche ces publications à chaque chargement. Ces fichiers ne doivent exister que sur GitHub, jamais dans ce dossier. Mise en place et dépannage : voir INSTAGRAM-AUTOMATIQUE.md. Tant que l’automatisation n’est pas active, trois vignettes locales datées montrent les publications du 15, du 13 et du 8 octobre 2026 (à conserver : elles servent aussi de secours). Le bouton « Afficher les publications récentes » charge, uniquement au clic, le profil officiel Instagram avec la sélection courante fournie par Instagram. Son ordre, son nombre de publications et son rythme de mise à jour dépendent d’Instagram. Le lien vers le profil et les vignettes restent disponibles si ce service ne peut pas être chargé. Aucun jeton ni identifiant de connexion n’est inclus dans les fichiers.
+
+IMPORT DANS GITHUB
+Importer le contenu de ce dossier au même niveau dans le dépôt Anne-LANDRIN-Psychopedagogue : les six pages HTML, style.css, script.js, les images, les icônes et sitemap.xml. Les chemins sont relatifs, sans sous-dossier assets. L’archive anne-landrin-github.zip contient directement ces fichiers à sa racine, sans dossier intermédiaire. L’ancien img-accueil.png n’est plus utilisé et peut être retiré du dépôt. Son original reste sauvegardé localement dans work/backups/referencement-20261022.
+Attention : le fichier robots.txt est livré séparément dans anne-landrin-racine-domaine. Il doit être servi à https://mystiplouf.github.io/robots.txt, pas dans le dossier Anne-LANDRIN-Psychopedagogue. Voir REFERENCEMENT.md pour les instructions et les limites du blocage de l’entraînement des IA.
+
+COORDONNÉES ET ACCÈS
+E-mail public : apprendreaupositif@sfr.fr. Cabinet : 14 impasse de l’Humetay, 35580 Goven. Une carte Google Maps interactive affiche la fiche « Psychopédagogue - Anne LANDRIN » à cette adresse. Le code d’intégration provient du bouton « Partager > Intégrer une carte » de Google Maps, sans clé API ni abonnement à configurer. La carte se charge à l’approche du bloc et nécessite une connexion Internet. Trois liens dessous permettent de choisir Apple Plans, Google Maps ou Waze ; dans Waze, l’adresse se sélectionne avant de lancer l’itinéraire. Ces liens restent disponibles si la carte est bloquée. La section est exclue de la lentille du curseur. Le comportement du chargement Google Maps est décrit dans la page « Mentions légales et politique de confidentialité » ; cette page reste à finaliser avant publication.
+Le propriétaire mettra lui-même à jour le destinataire dans Form.taxi. Le changement d’e-mail public sur le site ne modifie pas les réglages du compte Form.taxi ; aucune modification de l’endpoint d’envoi n’est nécessaire.

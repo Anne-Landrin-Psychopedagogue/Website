@@ -1,0 +1,30 @@
+Informations légales :
+Statut du propriétaire : Entreprise individuelle
+Nom de la Société : Anne Landrin
+Adresse : 14 impasse de l'humetay, 35580 Goven 
+Tél  : +33 6 13 97 10 14
+SIREN : 831 013 248
+Adresse de courrier électronique : apprendreaupositif@sfr.fr
+
+Le Créateur du site est : Anne Landrin
+Le Responsable de la  publication est : Anne Landrin
+Contactez le responsable de la publication : apprendreaupositif@sfr.fr 
+Le responsable de la publication est une personne physique
+
+Le Webmaster est  : LANDRIN Erwann
+Contactez le Webmaster : apprendreaupositif@sfr.fr
+Le site est hébergé sur GitHub.
+
+
+Je cherche à faire des petites illustration de 700x500px, dans lequel on trouverait une petite chambre ouverte comme sur la première image ci-jointe. Cette image doit t'indiquer l'idée global. 
+Dans chaque petite pièce doit se trouver sur l'un des deux pans du mur une porte entrouverte. 
+
+L'image que je vais te demander de générer doit illustrer cette situation : 
+Une enfant qui est assis à son bureau, qui planche sur une copie mais qui n'y arrive pas à l'école. On peut retrouver quelques boulettes de papier un peu partour derrière sa chaise, des sortes de gribouillis dans un nuage pour illustrer sa pensée. 
+Une fen^tre avec un temps pluvieux à l'extérieur. 
+
+Le style de l'image ne doit pas être une 3D blender, mais plutôt du dessin type mangas, ou plus simple. 
+
+Génére moi une image. 
+
+Format attendu : Image ".png" de 700x500px
