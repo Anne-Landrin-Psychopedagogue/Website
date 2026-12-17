@@ -234,8 +234,10 @@ html{margin:0;scrollbar-gutter:stable;scroll-behavior:smooth}body{margin:0;backg
 @media(prefers-reduced-motion:reduce){#al-lumiere-v2 .al-directions-links a{transition:none}}
 
 /* ✏️ MODIFIABLE : « Mon parcours » — chemin pointillé, 4 cercles et bulles. Couleurs par étape dans index.html (--al-step-color). */
-#al-lumiere-v2 .al-journey{background:var(--al-section);overflow:hidden}
-#al-lumiere-v2 .al-journey-heading{max-width:640px;margin-bottom:44px}
+/* ✏️ MODIFIABLE : « Mon parcours » — marges haute et basse (padding-block), largeur maximale du contenu (max-width), largeur du titre et espace sous le titre (.al-journey-heading). */
+#al-lumiere-v2 .al-journey{background:var(--al-section);overflow:hidden;padding-block:clamp(48px,5vw,72px)}
+#al-lumiere-v2 .al-journey .al-container{max-width:1320px}
+#al-lumiere-v2 .al-journey-heading{max-width:900px;margin-bottom:28px}
 #al-lumiere-v2 .al-journey-heading .al-kicker{color:#4a6d65}
 #al-lumiere-v2 .al-journey-heading h2{margin:17px 0 16px}
 #al-lumiere-v2 .al-journey-heading .al-prose{font-size:15px}
@@ -344,3 +346,87 @@ html{margin:0;scrollbar-gutter:stable;scroll-behavior:smooth}body{margin:0;backg
 #al-lumiere-v2 .al-sage-layout .al-steps{grid-template-columns:1fr;gap:36px}
 #al-lumiere-v2 .al-sage-layout .al-step:first-child{border-top:0;padding-top:0}
 @media(max-width:700px){#al-lumiere-v2 .al-sage-layout{grid-template-columns:1fr;gap:34px}#al-lumiere-v2 .al-sage-figure{max-width:320px;margin-inline:auto}#al-lumiere-v2 .al-sage-layout .al-steps{gap:30px}}
+
+/* ✏️ MODIFIABLE : transitions douces entre les sections (toutes les pages).
+   --al-fade règle la hauteur des fondus : plus la valeur est grande, plus le passage est progressif. */
+#al-lumiere-v2{--al-fade:clamp(56px,9vw,130px)}
+/* Sections au fond vert pâle : le fond se fond dans le fond clair, en haut et en bas. */
+#al-lumiere-v2 .al-journey,#al-lumiere-v2 .al-sage,#al-lumiere-v2 .al-doors{background:linear-gradient(to bottom,var(--al-paper),var(--al-section) var(--al-fade),var(--al-section) calc(100% - var(--al-fade)),var(--al-paper))}
+/* « Mon approche » : le haut reste raccordé aux disques de l'accueil ; seul le bas se fond. */
+#al-lumiere-v2 .al-approach{background:linear-gradient(to bottom,var(--al-section) calc(100% - var(--al-fade)),var(--al-paper))}
+/* Taches d'aquarelle : elles s'estompent avant le bord de leur section au lieu d'être coupées net. */
+#al-lumiere-v2 .al-section>.al-wash,#al-lumiere-v2 .al-closing>.al-wash{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 var(--al-fade),#000 calc(100% - var(--al-fade)),transparent);mask-image:linear-gradient(to bottom,transparent,#000 var(--al-fade),#000 calc(100% - var(--al-fade)),transparent)}
+#al-lumiere-v2 .al-page-hero>.al-wash{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - var(--al-fade)),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - var(--al-fade)),transparent)}
+/* Plus de filet gris entre les sections : le fondu suffit à les séparer. */
+#al-lumiere-v2 .al-closing,#al-lumiere-v2 .al-instagram{border-top:0}
+/* Pied de page : son fond apparaît progressivement. */
+#al-lumiere-v2 .al-footer{background:linear-gradient(to bottom,var(--al-paper),#edf2ed 70px)}
+
+/* ✏️ MODIFIABLE : barre du haut — liens des pages (sur ordinateur, à partir de 1024 px de large)
+   et bouton « Prendre rendez-vous », toujours visible (« Rendez-vous » sur téléphone). */
+#al-lumiere-v2 .al-header{gap:12px}
+#al-lumiere-v2 .al-header-nav{display:none}
+#al-lumiere-v2 .al-header-cta{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--al-teal);color:#fff;font-size:14px;font-weight:500;line-height:1.2;white-space:nowrap;transition:background .2s,box-shadow .2s}
+#al-lumiere-v2 .al-header-cta:hover{background:#1f5758;box-shadow:0 6px 18px rgba(40,106,107,.22)}
+#al-lumiere-v2 .al-header-cta:focus-visible{outline:2px solid var(--al-teal);outline-offset:3px}
+#al-lumiere-v2 .al-cta-short{display:none}
+@media(min-width:1024px){
+  #al-lumiere-v2 .al-header-nav{display:flex;align-items:center;gap:clamp(22px,2.6vw,38px);margin-left:auto}
+  #al-lumiere-v2 .al-header-nav a{position:relative;padding:10px 0;font-size:15px;line-height:1.3;color:var(--al-ink)}
+  #al-lumiere-v2 .al-header-nav a::after{content:'';position:absolute;left:0;right:0;bottom:5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform 320ms cubic-bezier(.22,.75,.22,1)}
+  #al-lumiere-v2 .al-header-nav a:hover,#al-lumiere-v2 .al-header-nav a[aria-current="page"]{color:var(--al-teal)}
+  #al-lumiere-v2 .al-header-nav a:hover::after,#al-lumiere-v2 .al-header-nav a:focus-visible::after,#al-lumiere-v2 .al-header-nav a[aria-current="page"]::after{transform:scaleX(1)}
+  #al-lumiere-v2 .al-header-cta{margin-left:clamp(22px,2.6vw,38px)}
+  #al-lumiere-v2 .al-header .al-toggle{display:none}
+}
+@media(max-width:700px){
+  #al-lumiere-v2 .al-header-cta{padding:0 16px;font-size:13.5px}
+  #al-lumiere-v2 .al-cta-long{display:none}
+  #al-lumiere-v2 .al-cta-short{display:inline}
+}
+@media(prefers-reduced-motion:reduce){#al-lumiere-v2 .al-header-nav a::after,#al-lumiere-v2 .al-header-cta{transition:none}}
+
+/* ✏️ MODIFIABLE : tailles de texte agrandies pour le confort de lecture (17/12/2026).
+   Paragraphes à 16 px, petits libellés à 12-14 px. Supprimer ce bloc pour revenir aux anciennes tailles. */
+#al-lumiere-v2 .al-copy p,#al-lumiere-v2 .al-brief p,#al-lumiere-v2 .al-need p,#al-lumiere-v2 .al-step p,#al-lumiere-v2 .al-parcours p,#al-lumiere-v2 details .al-prose,#al-lumiere-v2 .al-audience .al-prose,#al-lumiere-v2 .al-workshop p,#al-lumiere-v2 .al-closing p,#al-lumiere-v2 .al-instagram-heading .al-prose,#al-lumiere-v2 .al-journey-heading .al-prose,#al-lumiere-v2 .al-journey-bubble,#al-lumiere-v2 .al-doors-heading .al-prose,#al-lumiere-v2 .al-door-text p,#al-lumiere-v2 .al-definition p,#al-lumiere-v2 .al-page-lead{font-size:16px}
+#al-lumiere-v2 .al-hero .al-lead{font-size:17px}
+#al-lumiere-v2 .al-price-heading .al-kicker{font-size:12px}
+#al-lumiere-v2 .al-text-link,#al-lumiere-v2 .al-price-heading p,#al-lumiere-v2 .al-place-line,#al-lumiere-v2 .al-readmore-toggle,#al-lumiere-v2 .al-footer nav{font-size:15px}
+#al-lumiere-v2 .al-action,#al-lumiere-v2 .al-form .al-action{font-size:15px}
+#al-lumiere-v2 .al-kicker,#al-lumiere-v2 .al-offer .al-kicker,#al-lumiere-v2 .al-number,#al-lumiere-v2 .al-brief span,#al-lumiere-v2 .al-photo figcaption,#al-lumiere-v2 .al-ai-credit,#al-lumiere-v2 .al-drawer-footer,#al-lumiere-v2 .al-footer-meta,#al-lumiere-v2 .al-map-caption,#al-lumiere-v2 th{font-size:12px}
+#al-lumiere-v2 .al-location,#al-lumiere-v2 .al-instagram-post>span,#al-lumiere-v2 .al-instagram-date,#al-lumiere-v2 .al-instagram-controls>p,#al-lumiere-v2 .al-instagram-back,#al-lumiere-v2 caption,#al-lumiere-v2 td small,#al-lumiere-v2 .al-form-note,#al-lumiere-v2 .al-consent,#al-lumiere-v2 .al-field-note,#al-lumiere-v2 .al-directions-note{font-size:13px}
+#al-lumiere-v2 .al-footer p,#al-lumiere-v2 .al-instagram-profile,#al-lumiere-v2 .al-page-nav a,#al-lumiere-v2 td:nth-child(2),#al-lumiere-v2 .al-price-note,#al-lumiere-v2 .al-workshop .al-meta,#al-lumiere-v2 .al-form-status,#al-lumiere-v2 .al-directions-links a,#al-lumiere-v2 .al-instagram-load{font-size:14px}
+@media(max-width:700px){
+  #al-lumiere-v2 .al-hero .al-lead{font-size:16px}
+  #al-lumiere-v2 table{font-size:14px}
+  #al-lumiere-v2 td:nth-child(2){font-size:13px}
+  #al-lumiere-v2 .al-door-label{font-size:14px}
+}
+
+/* ✏️ MODIFIABLE : formulaire de contact plus facile à remplir (libellés, champs et case à cocher plus grands). */
+#al-lumiere-v2 .al-field label{font-size:14px;font-weight:500;color:var(--al-ink)}
+#al-lumiere-v2 .al-field input,#al-lumiere-v2 .al-field textarea{font-size:16px;padding:12px 10px;border-bottom-color:#8fa79a;background:#ffffff80}
+#al-lumiere-v2 .al-field input:focus-visible,#al-lumiere-v2 .al-field textarea:focus-visible{outline:2px solid var(--al-teal);outline-offset:2px}
+#al-lumiere-v2 .al-consent{gap:12px;cursor:pointer}
+#al-lumiere-v2 .al-consent input{flex-shrink:0;width:20px;height:20px;margin:1px 0 0;cursor:pointer}
+
+/* ✏️ MODIFIABLE : Instagram sur téléphone — les publications forment une rangée que l'on fait glisser du doigt.
+   La publication suivante dépasse un peu à droite pour montrer qu'il y en a d'autres (78 % = largeur d'une vignette). */
+@media(max-width:700px){
+  #al-lumiere-v2 .al-instagram-grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;gap:16px;max-width:none;margin-inline:-24px;padding:0 24px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;overscroll-behavior-x:contain;scrollbar-width:none}
+  #al-lumiere-v2 .al-instagram-grid::-webkit-scrollbar{display:none}
+  #al-lumiere-v2 .al-instagram-post{scroll-snap-align:start}
+}
+
+/* « Lire la suite » (page La psychopédagogie) : le texte est replié dès le premier affichage.
+   La classe al-js est posée tout en haut de la page ; sans elle (JavaScript désactivé), tout le texte reste visible. */
+.al-js #al-lumiere-v2 .al-readmore:not(.is-open) .al-readmore-more{grid-template-rows:0fr;visibility:hidden}
+.al-js #al-lumiere-v2 .al-readmore-toggle[hidden]{display:inline-flex!important}
+
+/* Nuages de l'accueil : tant que leur animation n'a pas été jouée, ils attendent en position de départ (petits, en bas),
+   pour ne jamais s'afficher en grand puis rétrécir au moment où l'animation démarre.
+   Sans JavaScript, ou si le visiteur a demandé moins d'animations, ils restent simplement à leur place. */
+@media(prefers-reduced-motion:no-preference){
+  .al-js #al-lumiere-v2 .al-transition:not(.is-played) .al-disc{transform:translateY(75px) scale(.18)}
+  .al-js #al-lumiere-v2 .al-transition:not(.is-played) .al-outline{transform:translateY(30px) scale(.55);opacity:0}
+}
